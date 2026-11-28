@@ -1,0 +1,83 @@
+---
+title: Algolympics 2026 - Gerrymandering
+id: algolympics-2026-gerrymandering
+contest: algolympics-2026
+authors:
+  - author: kevin-atienza
+    role: ''
+---
+Election season is coming, and you are the campaign manager of three mutually-opposing candidates. You do not know how you ended up in this situation.
+
+Stressed, you place an order for a large iced matcha green tea latte with oat milk, 2 pumps vanilla syrup, 1 pump white mocha sauce, strawberry puree, topped with caramel drizzle, light ice. Afterwards, you get to work.
+
+The three candidates are members of the Red Party, the Green Party, and the Blue Party, respectively. They will be campaigning in a region that can be represented as a $3 \times n$ grid on a map.
+
+For each of the $3n$ cells on the grid, you assigned one of the three candidates to campaign in that region. Unfortunately, only after you finished all these assignments, you realized that it might not be a good idea to have the same candidate campaign in two adjacent cells (i.e. ones that share an edge). The reason for this is beyond you.
+
+We define a *subregion* to be a sequence of one or more consecutive columns in the grid. So, each subregion is uniquely identified by its leftmost column $\ell$ and its rightmost column $r$. The *corruptness* of a subregion is the minimum number of cells where you would need to change the assigned candidate, to make it so that no two adjacent cells in the subregion have the same candidate campaigning in those cells.
+
+As if your cortisol hadn't spiked enough already! Determine the number of subregions that have a corruptness of at least $c$.
+
+### Input Format
+
+Input starts with two space-separated integers $n$ and $c$, denoting the number of columns in the grid and the desired minimum corruptness, respectively.
+
+The next 3 lines each contain a string of length $n$, consisting of the characters `R`, `G`, and `B`. The $j$th character of the $i$th string denotes the party of the candidate currently assigned to campaign at the cell that is at the $i$th row and $j$th column of the grid. Note that:
+
+- `R` stands for the Red Party,
+- `G` stands for the Green Party, and
+- `B` stands for the Blue Party.
+
+### Output Format
+
+Output a single integer, the number of subregions that have a corruptness of at least $c$.
+
+### Constraints
+
+- $1 \leq n \leq 250000$
+- $0 \leq c \leq 3n$
+
+### Sample I/O
+
+**Sample 1**
+
+Input:
+
+```text
+2 1
+RR
+RG
+RR
+```
+
+Output:
+
+```text
+2
+```
+
+**Sample 2**
+
+Input:
+
+```text
+7 2
+RRRRRRR
+RRRRRRR
+RRRRRRR
+```
+
+Output:
+
+```text
+21
+```
+
+### Explanation
+
+The following explains the first sample test case:
+
+- If we consider the subregion consisting only of the first column, it can be shown that we need to change the assigned candidate in at least 1 cell.
+- If we consider the subregion consisting of both columns, it can be shown that we need to change the assigned candidate in at least 2 cells.
+
+It can be shown that these are the only subregions with a corruptness of at least 1.

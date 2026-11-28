@@ -1,0 +1,74 @@
+---
+title: Algolympics 2026 - Integer Friends
+id: algolympics-2026-integer-friends
+contest: algolympics-2026
+authors:
+  - author: kevin-atienza
+    role: ''
+---
+While uncluttering his desk, Robert found a floppy disk containing a "World of Numbers" simulation. Wanting an excuse to play around on company time, he loads the floppy.
+
+In the world of numbers, the citizens (numbers) have interesting ways of forming social relationships with one another. We say that two integers $x$ and $y$ are "friends" if and only if $|x - y|$ is a digit in either $x$ or $y$. We say that an ordered sequence of integers is a "friend group of $x$ and $y$" if the following are all true:
+
+- The sequence is strictly increasing.
+- The first element of the sequence is $x$.
+- The last element of the sequence is $y$.
+- Each pair of consecutive elements in the sequence are friends.
+
+You wish to inflict the evils of modern social media onto this idyllic world. So please tell us: given citizens $x$ and $y$, count the number of friend groups of $x$ and $y$, modulo $998244353$. Two friend groups are considered different if they are different as sequences.
+
+### Input Format
+
+Input consists of a line with two space-separated integers $x$ and $y$.
+
+### Output Format
+
+Output a single integer, the number of friend groups of $x$ and $y$, modulo $998244353$.
+
+### Constraints
+
+- $0 \leq x < y \leq 10^{16}$
+
+### Sample I/O
+
+**Sample 1**
+
+Input:
+
+```text
+1 2
+```
+
+Output:
+
+```text
+1
+```
+
+**Sample 2**
+
+Input:
+
+```text
+6 7
+```
+
+Output:
+
+```text
+0
+```
+
+**Sample 3**
+
+Input:
+
+```text
+67 2026
+```
+
+Output:
+
+```text
+626360669
+```

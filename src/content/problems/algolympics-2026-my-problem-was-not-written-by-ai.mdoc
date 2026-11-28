@@ -1,0 +1,94 @@
+---
+title: Algolympics 2026 - My Problem Was Not Written By AI
+id: algolympics-2026-my-problem-was-not-written-by-ai
+contest: algolympics-2026
+authors: []
+---
+The SDN just got a request. At the AI Institute (AI for short), there have been a non-trivial number of students allegedly submitting works written by AI. As a professor, you've had your eye on one of these students, Frank.
+
+You've figured out Frank's modus operandi—when given an essay homework in the form of a question, he lazily feeds the question to the CheatGPT model and just takes the response. However, to mask his attempt, he does several replace operations—he replaces all exact instances of one word in his essay with some other word of his choice (any word in the world, whether or not it would make sense).
+
+Note that for this problem, a "word" is any non-empty string of lowercase letters.
+
+Frank does zero or more of these replace operations, one after the other. For example, let's say CheatGPT generates the sentence:
+
+```text
+How much wood would a woodchuck chuck if a woodchuck could chuck wood
+```
+
+He replaces all "wood"s with "chuck"s, resulting in the sentence:
+
+```text
+How much chuck would a woodchuck chuck if a woodchuck could chuck chuck
+```
+
+If after this, he replaces all "chuck"s with "would"s, it would result in the sentence:
+
+```text
+How much would would a woodchuck would if a woodchuck could would would
+```
+
+You've had enough of his shenanigans. Conveniently, CheatGPT's output is deterministic, i.e. the response to the same question is always the same, and so you know what Frank would have based his essay on.
+
+Given CheatGPT's response to your essay question and Frank's essay submission, determine if it's possible to transform the former into the latter using zero or more replace operations.
+
+### Input Format
+
+The input starts with a line containing a single integer $n$.
+
+The second line contains $n$ space-separated words, the output of CheatGPT.
+
+The third line contains $n$ space-separated words, the essay submitted by Frank.
+
+### Output Format
+
+If it's possible to transform CheatGPT's output to Frank's essay, output a line containing the minimum number of replace operations needed.
+
+Otherwise, output `You win this time, Frank.` (also without the quotes).
+
+### Constraints
+
+- $1 \leq n \leq 10^5$
+- All words consist of at least 1 and at most 10 lowercase letters, including those in the two essays and the two words of every replacement operation.
+
+### Sample I/O
+
+**Sample 1**
+
+Input:
+
+```text
+13
+how much wood would a woodchuck chuck if a woodchuck could chuck wood
+how much would would a woodchuck would if a woodchuck could would would
+```
+
+Output:
+
+```text
+2
+```
+
+**Sample 2**
+
+Input:
+
+```text
+10
+to be or not to be that is the question
+to bite but not to eat that is the answer
+```
+
+Output:
+
+```text
+You win this time, Frank.
+```
+
+### Explanation
+
+The first sample is already described in the problem statement.
+
+For the second sample, it can be shown that Frank did not use CheatGPT. Good job, Frank!
+
+This problem is sponsored by Samsung R&D Institute Philippines.

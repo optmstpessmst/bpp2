@@ -1,0 +1,88 @@
+---
+title: Algolympics 2026 - Jigsaw Jumble
+id: algolympics-2026-jigsaw-jumble
+contest: algolympics-2026
+authors:
+  - author: kevin-atienza
+    role: ''
+---
+Having always wanted to try getting into puzzles, you recently ordered an $r \times c$ rectangular jigsaw puzzle online. Unbeknownst to you, Beef (the lovable office dog) mashed the buttons on your keyboard in an attempt to order food online.
+
+Now, of course he didn't manage to successfully order food delivery; he's a dog. But he did manage to accidentally mess up your jigsaw order.
+
+Instead of the anime girl design that you ordered, what actually arrived was a jigsaw puzzle with an image of "a cloudless midnight sky in the summertime". In other words, there's no picture—it's all just black! And it doesn't even say what $r$ and $c$ are!
+
+Still, mama didn't raise no quitter. You are determined to complete your first ever jigsaw with absolutely no visual aids.
+
+The puzzle has $n$ pieces, numbered 1 to $n$. By playing around with these pieces, you were able to determine that $m$ pairs of these pieces "fit" with one another. Note that a piece may fit with multiple other pieces. This is a complete list of all pairs of pieces that fit with one another.
+
+Determine whether it is possible to arrange the pieces in an $r \times c$ grid such that two puzzle pieces are adjacent (i.e. share an edge) in the grid **if and only if** those two puzzle pieces fit with one another. If it is possible, give such an arrangement.
+
+It may also be an impossible task (you feel like a certain lovable office dog might have gotten to your order before you did); please identify if so as well.
+
+There will also be $T$ independent test cases per file.
+
+### Input Format
+
+The first line of input contains a single integer $T$, the number of test cases. The descriptions of each of the $T$ test cases follows.
+
+Each test case begins with a line containing the space-separated integers $n$ and $m$.
+
+Then, $m$ lines follow, each describing a pair of pieces. A line containing the space-separated integers $u$ and $v$ means that pieces $u$ and $v$ fit with one another.
+
+### Output Format
+
+Refer to the sample I/O for a concrete example of the output format.
+
+For each test case, if no such arrangement exists, output a line containing the word `NG`. If an arrangement exists, output a line containing the word `OK`, followed by the arrangement.
+
+For the arrangement, first output a line containing a pair of space-separated integers $r$ and $c$ denoting the dimensions of the resulting jigsaw puzzle.
+
+Next, output $r$ lines, each with $c$ space-separated integers. Each should be a distinct value from 1 to $n$, denoting the number of the piece at that location in the puzzle. You must use all $n$ puzzle pieces.
+
+If there are multiple possible answers, any will be accepted.
+
+### Constraints
+
+- $1 \leq T \leq 10^4$
+- The sum of $n$ across all test cases is $\leq 3 \times 10^5$.
+- The sum of $m$ across all test cases is $\leq 3 \times 10^5$.
+- $1 \leq n$
+- $0 \leq m$
+- For each pair $u, v$, $1 \leq u, v \leq n$ and $u \ne v$.
+- Each unordered pair $\{u, v\}$ appears at most once.
+
+### Sample I/O
+
+**Sample Input**
+
+```text
+2
+4 4
+3 1
+4 2
+3 4
+1 2
+4 4
+3 1
+4 2
+3 4
+1 2
+```
+
+**Sample Output**
+
+```text
+OK
+2 2
+2 4
+1 3
+OK
+2 2
+3 4
+1 2
+```
+
+### Explanation
+
+Note that the two test cases in the sample input are exactly the same, but the outputs are different, illustrating that there may be multiple valid answers (and that any will be accepted).

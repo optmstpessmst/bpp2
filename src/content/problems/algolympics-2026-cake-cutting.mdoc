@@ -1,0 +1,98 @@
+---
+title: Algolympics 2026 - Cake Cutting
+id: algolympics-2026-cake-cutting
+contest: algolympics-2026
+authors:
+  - author: kevin-atienza
+    role: ''
+---
+As part of Phenomaman's Monthly Melon subscription, a curiously-flavored melon cake has just arrived at the SDN headquarters. Prism and Malevola are the first to encounter the cake in the office pantry.
+
+The cake is in the shape of an $r \times c$ rectangle. Prism places $r + 1$ red candles equally-spaced along both of the sides of length $r$, then removes the candles at the corners. Malevola places $c + 1$ cerulean candles equally-spaced along both of the remaining sides (of length $c$), then also removes the candles at the corners.
+
+All in all, that leaves them with $r - 1$ pairs of red candles opposite each other on one pair of sides, as well as $c - 1$ pairs of cerulean candles opposite each other along the other pair of sides.
+
+Afterwards, Prism and Malevola will cut this cake 0 or more times. To perform a cut, they choose two candles that are of the same color and opposite each other on the cake (i.e. not on the same side). Then, they slice the cake through the line which goes through both chosen candles (parallel to the other sides of the cake).
+
+A set of cuts done to the cake will divide it into several pieces. If any of the cake pieces is disproportionately larger or smaller than the others, then everyone in the organization will complain and say that they aren't being fair. So, Prism and Malevola's goal is to try to get the piece sizes close-ish enough to one another.
+
+We say that such a set of cuts is *fair* if each piece's area is within a factor of at most $m$ of every other piece's area. In other words, for any two resulting cake pieces, if their areas are $x$ and $y$, then
+
+```math
+\frac{1}{m} \leq \frac{x}{y} \leq m
+```
+
+must hold.
+
+Please count the number of different sets of cuts that would result in a fair way to cut the cake. The answer may be very large, so give it modulo $998244353$.
+
+We say that two sets of cuts are different if there exists a cut in one set that is not present in the other set. Note that a cut is identified by the two candles it goes between.
+
+Also note that it is allowed to perform no cuts (i.e. have an empty set of cuts), resulting in the original cake remaining in one singular piece. For some reason, Prism and Malevola also consider this scenario fair.
+
+### Input Format
+
+Input consists of a single line with three space-separated integers $r$, $c$, and $m$, as described in the problem statement.
+
+### Output Format
+
+Output a single integer denoting the number of fair sets of cuts, modulo $998244353$.
+
+### Constraints
+
+* $2 \leq r, c \leq 500$
+* $1 \leq m \leq 200000$
+
+### Sample I/O
+
+**Sample 1**
+
+Input:
+
+```text
+2 3 1
+```
+
+Output:
+
+```text
+4
+```
+
+**Sample 2**
+
+Input:
+
+```text
+2 2 1
+```
+
+Output:
+
+```text
+4
+```
+
+**Sample 3**
+
+Input:
+
+```text
+9 6 3
+```
+
+Output:
+
+```text
+799
+```
+
+### Explanation
+
+For the first sample input, here are all four possible sets of cuts where each resulting piece has an area within a factor of at most 1 of every other piece's area.
+
+![Four possible fair cut sets for Problem C, Sample 1](/src/content/problems/uploads/C_sample1.png)
+
+For the second sample input, here are all four possible sets of cuts where each resulting piece has an area within a factor of at most 1 of every other piece's area.
+
+![Four possible fair cut sets for Problem C, Sample 2](/src/content/problems/uploads/C_sample2.png)
