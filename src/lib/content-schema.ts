@@ -9,7 +9,6 @@ const authorReference = z.object({
 const editorials = z.object({
   title: z.string(),
   problemId: z.string().nullish(),
-  contest: z.string().nullish(),
   tags: z.array(z.string()).default([]),
   authors: z.array(authorReference).default([]),
 });
@@ -103,7 +102,6 @@ export const collectionDefinitions = {
         value_field: "id",
         required: false,
       },
-      contestField,
       tagsField,
       authorsField,
     ] satisfies Field[],
