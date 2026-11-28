@@ -12,11 +12,12 @@ To enable in production, register a GitHub OAuth App using the site URL as its h
 
 ## Typesetting
 
-Editorials and problems are written in Markdoc (`.mdoc`). There are four ways to include math or TeX.
+Editorials and problems are written in Markdoc (`.mdoc`). These are the supported ways to include math or TeX.
 
 | Syntax | Rendered by | Best for |
 | --- | --- | --- |
 | `$...$` | KaTeX | Inline math in prose |
+| Standalone `$$...$$` block | KaTeX | Display equations, matrices, aligned blocks |
 | A `math` code fence | KaTeX | Display equations, matrices, aligned blocks |
 | A `tex` code fence | make4ht | Full LaTeX documents, TikZ, complex layouts |
 | `{% tex file="..." /%}` | make4ht | Long TeX documents |
@@ -31,7 +32,17 @@ The input consists of $n$ integers.
 
 ### Display math
 
-To display math blocks, use a code fence with the language `math`.
+Both standalone `$$` delimiters and a `math` code fence render display math with KaTeX. Use either form:
+
+````
+$$
+\begin{matrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{matrix}
+$$
+````
 
 ````
 ```math
@@ -98,8 +109,7 @@ HTML is also supported. To hide C++ code under a dropdown like in Codeforces:
 The blank line after the `<summary>` before a fenced code block is needed for it to be parsed correctly.
 
 ### Common mistakes
-- The fence languages are case-sensitive: use `math` and `tex`, not `Math` or `TeX`.
-- Do not add `$` or `$$` around the contents of a `math` fence.
+- The TeX fence language is case-sensitive: use `tex`, not `TeX`.
 - Use `\$` for a literal dollar sign in prose.
 
 ## Additional Dependencies

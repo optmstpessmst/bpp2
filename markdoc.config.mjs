@@ -1,7 +1,5 @@
 import { Markdoc, component, defineMarkdocConfig } from '@astrojs/markdoc/config';
-import { transformInlineMathText } from './src/lib/inline-math-tokenizer.mjs';
 
-const inlineMathRender = component('./src/components/InlineMath.astro');
 const markdocImageRender = component('./src/components/MarkdocImage.astro');
 
 export default defineMarkdocConfig({
@@ -30,25 +28,11 @@ export default defineMarkdocConfig({
       // https://docs.astro.build/en/guides/integrations-guide/markdoc/#custom-image-components
       render: markdocImageRender,
     },
-    text: {
-      ...Markdoc.nodes.text,
-      render: inlineMathRender,
-      transform(node, config) {
-        return transformInlineMathText(node.attributes.content, Markdoc.Tag, config.nodes.text.render);
-      },
-    },
     fence: {
       ...Markdoc.nodes.fence,
       render: component('./src/components/MarkdocFence.astro'),
       transform(node, config) {
-        return new Markdoc.Tag(
-          config.nodes.fence.render,
-          {
-            language: node.attributes.language,
-            content: node.attributes.content,
-          },
-          []
-        );
+        return new Markdoc.Tag(config.nodes.fence.render, { ...node.attributes }, []);
       },
     }
   },

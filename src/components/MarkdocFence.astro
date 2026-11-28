@@ -6,7 +6,9 @@ import Math from './Math.astro';
 const { language, content } = Astro.props;
 ---
 {language === 'tex' && <Latexml raw={content} />}
-{language === 'math' && <Math raw={content} />}
-{language !== 'tex' && language !== 'math' && (
+{(language === 'math' || language === 'math-inline') && (
+  <Math raw={content} displayMode={language === 'math'} />
+)}
+{language !== 'tex' && language !== 'math' && language !== 'math-inline' && (
   <Code code={content} lang={language} />
 )}
